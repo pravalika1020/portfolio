@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Boda Pravalika | Aspiring Web Developer</title>
+    <meta
+      name="description"
+      content="3D animated personal portfolio of Boda Pravalika, Aspiring Web Developer & Computer Science Fresher showcasing full-stack web projects, verified technical skills, and key certifications."
+    />
+    <meta
+      name="keywords"
+      content="Boda Pravalika, Aspiring Web Developer, Computer Science Fresher, React, Node.js, Express, PostgreSQL, MERN Stack, 3D Portfolio"
+    />
+    <meta name="author" content="Boda Pravalika" />
+    <meta property="og:title" content="Boda Pravalika | Aspiring Web Developer" />
+    <meta
+      property="og:description"
+      content="Interactive 3D portfolio of Boda Pravalika featuring full-stack projects, verified skills, education, and certifications."
+    />
+    <meta property="og:type" content="website" />
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('portfolio-theme');
+          var theme = saved === 'dark' ? 'dark' : 'light';
+          var root = document.documentElement;
+          if (theme === 'dark') {
+            root.classList.add('dark');
+            root.style.colorScheme = 'dark';
+          } else {
+            root.classList.remove('dark');
+            root.style.colorScheme = 'light';
+          }
+        } catch (e) {}
+      })();
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="antialiased">
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

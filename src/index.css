@@ -1,0 +1,194 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5.5rem;
+    background-color: #fafbfd;
+    color: #0f172a;
+  }
+
+  html.dark {
+    background-color: #040814;
+    color: #f1f5f9;
+  }
+
+  body {
+    font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background-color: #fafbfd;
+    color: #1e293b;
+    transition: background-color 300ms ease, color 300ms ease;
+  }
+
+  html.dark body {
+    background-color: #040814;
+    color: #f1f5f9;
+  }
+
+  /* Accessible native text selection highlighting */
+  ::selection {
+    background-color: #1e3a8a;
+    color: #ffffff;
+  }
+
+  ::-moz-selection {
+    background-color: #1e3a8a;
+    color: #ffffff;
+  }
+
+  html.dark ::selection {
+    background-color: #3b82f6;
+    color: #ffffff;
+  }
+
+  html.dark ::-moz-selection {
+    background-color: #3b82f6;
+    color: #ffffff;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@keyframes marqueeScroll {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes spinSlow {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes spinReverse {
+  0% {
+    transform: rotate(360deg);
+  }
+  100% {
+    transform: rotate(0deg);
+  }
+}
+
+@layer utilities {
+  .section-container {
+    @apply mx-auto max-w-6xl px-4 sm:px-6 lg:px-8;
+  }
+
+  .glass-panel {
+    @apply rounded-2xl border border-slate-200/90 bg-white/90 shadow-glass backdrop-blur-xl transition-colors duration-300 dark:border-white/10 dark:bg-white/[0.04] dark:shadow-glass-dark;
+  }
+
+  .bg-grid-midnight {
+    background-image:
+      linear-gradient(to right, rgba(30, 58, 138, 0.05) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(37, 99, 235, 0.04) 1px, transparent 1px);
+    background-size: 48px 48px;
+  }
+
+  html.dark .bg-grid-midnight {
+    background-image:
+      linear-gradient(to right, rgba(96, 165, 250, 0.06) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(167, 139, 250, 0.05) 1px, transparent 1px);
+    background-size: 48px 48px;
+  }
+
+  /* Interactive cursor highlights on pointer devices only (never paragraphs) */
+  @media (hover: hover) and (pointer: fine) {
+    .interactive-heading {
+      @apply relative block w-fit transition-colors duration-200;
+    }
+
+    .interactive-heading::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: -2px;
+      height: 2px;
+      width: 100%;
+      transform: scaleX(0);
+      transform-origin: left;
+      border-radius: 9999px;
+      background: linear-gradient(90deg, #1e3a8a, #3b82f6);
+      transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    html.dark .interactive-heading::after {
+      background: linear-gradient(90deg, #60a5fa, #a78bfa);
+    }
+
+    .interactive-heading:hover {
+      @apply text-navy-800 dark:text-electric-400;
+    }
+
+    .interactive-heading:hover::after {
+      transform: scaleX(1);
+    }
+
+    .interactive-nav-link {
+      @apply relative transition-colors duration-200;
+    }
+
+    .interactive-nav-link::after {
+      content: '';
+      position: absolute;
+      left: 0.75rem;
+      right: 0.75rem;
+      bottom: 0.28rem;
+      height: 2px;
+      transform: scaleX(0);
+      transform-origin: center;
+      border-radius: 9999px;
+      background: linear-gradient(90deg, #1e3a8a, #2563eb);
+      transition: transform 220ms ease;
+    }
+
+    html.dark .interactive-nav-link::after {
+      background: linear-gradient(90deg, #60a5fa, #a78bfa);
+    }
+
+    .interactive-nav-link:hover::after {
+      transform: scaleX(1);
+    }
+
+    .interactive-btn {
+      @apply transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0;
+    }
+  }
+
+  .animate-marquee {
+    animation: marqueeScroll 30s linear infinite;
+  }
+
+  .hover\:pause-marquee:hover .animate-marquee {
+    animation-play-state: paused;
+  }
+
+  .animate-spin-slow {
+    animation: spinSlow 24s linear infinite;
+  }
+
+  .animate-spin-reverse {
+    animation: spinReverse 32s linear infinite;
+  }
+}
