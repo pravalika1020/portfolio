@@ -82,6 +82,11 @@ export default function App() {
   return (
     <MotionConfig reducedMotion="user">
       <div className="relative flex min-h-screen flex-col overflow-x-clip bg-warm-50 text-slate-800 transition-colors duration-300 dark:bg-midnight-950 dark:text-slate-100">
+        {/* Continuous Studio Aura Atmosphere */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none fixed inset-0 z-0 bg-[radial-gradient(circle_at_12%_18%,_rgba(37,99,235,0.12),_transparent_42%),radial-gradient(circle_at_88%_22%,_rgba(124,58,237,0.10),_transparent_44%),radial-gradient(circle_at_50%_85%,_rgba(56,189,248,0.08),_transparent_48%)] dark:bg-[radial-gradient(circle_at_12%_18%,_rgba(37,99,235,0.18),_transparent_42%),radial-gradient(circle_at_88%_22%,_rgba(139,92,246,0.15),_transparent_44%),radial-gradient(circle_at_50%_85%,_rgba(14,165,233,0.10),_transparent_48%)]"
+        />
         <GlobalCanvas3D theme={theme} />
         <LoadingScreen />
         <ScrollProgress />

@@ -78,7 +78,6 @@ export const skillCategories = [
     items: [
       { name: 'VS Code', evidence: 'Primary development environment' },
       { name: 'Git & GitHub', evidence: 'Version control & GitHub Pages' },
-      { name: 'Antigravity & AI Tools', evidence: 'AI-assisted coding workflows' },
       { name: 'Tableau', evidence: 'SmartBridge 120-hr BI internship' },
       { name: 'Vercel', evidence: 'Production web deployments' },
     ],
@@ -114,6 +113,32 @@ export const projectsList = [
       'Built the React frontend, Express 5 REST API, 9-table PostgreSQL schema, and Vercel deployment.',
     screenshot: './projects/concert-booking.png',
     screenshotAlt: 'Screenshot of the live ConcertBooking application',
+    workflow: [
+      {
+        step: '01',
+        title: 'Seat Map UI',
+        tech: 'React + Tailwind',
+        detail: 'Interactive venue seat selection & live catalog',
+      },
+      {
+        step: '02',
+        title: '120s Seat Hold',
+        tech: 'Express 5 + Prisma',
+        detail: 'PostgreSQL row-level transaction locks seats',
+      },
+      {
+        step: '03',
+        title: 'Booking Ticket',
+        tech: 'Idempotent API',
+        detail: 'Issues verified CB-XXXXXXXX confirmation code',
+      },
+      {
+        step: '04',
+        title: 'Organiser View',
+        tech: 'SSE + RBAC',
+        detail: 'Live seat inventory & organiser event controls',
+      },
+    ],
     githubUrl: 'https://github.com/pravalika1020/Concert-Booking',
     liveDemoUrl: 'https://concert-booking-client.vercel.app/',
   },
@@ -133,6 +158,32 @@ export const projectsList = [
       'Led Sprint-2 Dashboard & Visualization (USN-7) during the 120-hour SmartBridge & APSCHE Virtual Internship.',
     screenshot: './projects/strategic-product-placement.jpg',
     screenshotAlt: 'Screenshot of the Strategic Product Placement Analysis Tableau Dashboard',
+    workflow: [
+      {
+        step: '01',
+        title: 'Retail Dataset',
+        tech: '1,000 Records',
+        detail: '10 retail attributes ingested from Kaggle dataset',
+      },
+      {
+        step: '02',
+        title: 'Data Modeling',
+        tech: 'Calculated Fields',
+        detail: 'Shelf position, pricing & traffic metrics built',
+      },
+      {
+        step: '03',
+        title: 'BI Dashboard',
+        tech: 'Tableau Filters',
+        detail: 'Category, demographic & promotion comparisons',
+      },
+      {
+        step: '04',
+        title: 'Tableau Story',
+        tech: '8 Visual Slides',
+        detail: 'Actionable placement & seasonal sales insights',
+      },
+    ],
     githubUrl: 'https://github.com/233h1a05a1-droid/Strategic-Product-Placement-Analysis',
     liveDemoUrl:
       'https://public.tableau.com/views/productplacementanalysis-dashboard/Dashboard1?:language=en-US&:sid=&:redirect=auth&:display_count=n&:origin=viz_share_link',
@@ -157,6 +208,32 @@ export const projectsList = [
       'Built the Next.js App Router UI, CraveAI assistant, taste profile context, and Razorpay checkout during the WSA internship (WMSI26_007).',
     screenshot: null,
     screenshotAlt: '',
+    workflow: [
+      {
+        step: '01',
+        title: 'CraveAI Input',
+        tech: 'Next.js 15 + OpenAI',
+        detail: 'Chat & voice dish discovery with taste memory',
+      },
+      {
+        step: '02',
+        title: 'Smart Matching',
+        tech: 'TypeScript',
+        detail: 'Filters menu by dietary & budget constraints',
+      },
+      {
+        step: '03',
+        title: 'Paise Pricing',
+        tech: 'Supabase Auth + DB',
+        detail: 'Server-side cart & order total computation',
+      },
+      {
+        step: '04',
+        title: 'Pay & Portals',
+        tech: 'Razorpay + Roles',
+        detail: 'Customer, restaurant & admin portal workflows',
+      },
+    ],
     githubUrl: 'https://github.com/pravalika1020/Food-Genie',
     liveDemoUrl: '',
     certificateId: 'WMSI26_007',

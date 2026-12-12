@@ -9,7 +9,7 @@ export default function EducationSection() {
   return (
     <section
       id="education"
-      className="relative overflow-hidden border-b border-slate-200/80 bg-warm-50/75 py-20 backdrop-blur-[2px] transition-colors duration-300 dark:border-white/10 dark:bg-midnight-950/35 sm:py-24"
+      className="relative overflow-hidden border-b border-slate-200/70 bg-transparent py-20 transition-colors duration-300 dark:border-white/10 sm:py-24"
     >
       <div className="section-container relative">
         <SectionHeading

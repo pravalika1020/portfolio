@@ -104,7 +104,7 @@ export default function ContactSection() {
   return (
     <section
       id="contact"
-      className="relative overflow-hidden bg-warm-100/65 py-20 backdrop-blur-[2px] transition-colors duration-300 dark:bg-midnight-900/35 sm:py-24"
+      className="relative overflow-hidden bg-transparent py-20 transition-colors duration-300 sm:py-24"
     >
       <div
         aria-hidden="true"

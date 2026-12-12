@@ -16,7 +16,6 @@ const STACK_ITEMS = [
   'Tableau',
   'VS Code',
   'Git & GitHub',
-  'Antigravity',
   'Vercel',
 ];
 

@@ -113,7 +113,7 @@
     background-size: 48px 48px;
   }
 
-  /* Interactive cursor highlights on pointer devices only (never paragraphs) */
+  /* Interactive cursor highlights for headings, nav links, and buttons */
   @media (hover: hover) and (pointer: fine) {
     .interactive-heading {
       @apply relative block w-fit transition-colors duration-200;
@@ -190,5 +190,93 @@
 
   .animate-spin-reverse {
     animation: spinReverse 32s linear infinite;
+  }
+}
+
+/* Universal subtle cursor highlight across all readable text & tags on pointer devices */
+@media (hover: hover) and (pointer: fine) {
+  main h3:not(.interactive-heading),
+  main h4:not(.interactive-heading) {
+    border-radius: 0.375rem;
+    transition: background-color 200ms ease, box-shadow 200ms ease, color 200ms ease;
+  }
+
+  main h3:not(.interactive-heading):hover,
+  main h4:not(.interactive-heading):hover {
+    color: #1e3a8a;
+  }
+
+  html.dark main h3:not(.interactive-heading):hover,
+  html.dark main h4:not(.interactive-heading):hover {
+    color: #60a5fa;
+  }
+
+  main p:not([class*='bg-clip-text']),
+  main li,
+  main dt,
+  main dd,
+  main label,
+  footer p {
+    border-radius: 0.375rem;
+    transition: background-color 200ms ease, box-shadow 200ms ease, color 200ms ease;
+  }
+
+  main p:not([class*='bg-clip-text']):hover,
+  main li:hover,
+  main dt:hover,
+  main dd:hover,
+  main label:hover,
+  footer p:hover {
+    background-color: rgba(37, 99, 235, 0.09);
+    box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.09);
+    color: #0f172a;
+  }
+
+  /* Keep white contrast legible inside dark navy panels (e.g. Contact Details panel) */
+  [class*='from-navy-900'].text-white p:hover,
+  [class*='from-navy-900'].text-white dt:hover,
+  [class*='from-navy-900'].text-white dd:hover,
+  [class*='from-navy-900'].text-white h3:hover {
+    background-color: rgba(255, 255, 255, 0.14);
+    box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.14);
+    color: #ffffff;
+  }
+
+  html.dark main p:not([class*='bg-clip-text']):hover,
+  html.dark main li:hover,
+  html.dark main dt:hover,
+  html.dark main dd:hover,
+  html.dark main label:hover,
+  html.dark footer p:hover {
+    background-color: rgba(59, 130, 246, 0.18);
+    box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.18);
+    color: #ffffff;
+  }
+
+  main p[class*='bg-clip-text'] {
+    transition: filter 200ms ease;
+  }
+
+  main p[class*='bg-clip-text']:hover {
+    filter: brightness(1.18);
+  }
+
+  main span[class*='rounded-lg'],
+  main span[class*='rounded-full']:not([aria-hidden='true']):not(.relative) {
+    transition: background-color 200ms ease, border-color 200ms ease, color 200ms ease;
+  }
+
+  main span[class*='rounded-lg']:hover,
+  main span[class*='rounded-full']:not([aria-hidden='true']):not(.relative):hover {
+    background-color: rgba(37, 99, 235, 0.1);
+    border-color: rgba(30, 58, 138, 0.35);
+    color: #0f172a;
+  }
+
+  html.dark main span[class*='rounded-lg']:hover,
+  html.dark main span[class*='rounded-full']:not([aria-hidden='true']):not(.relative):hover {
+    background-color: rgba(59, 130, 246, 0.2);
+    border-color: rgba(96, 165, 250, 0.45);
+    color: #ffffff;
   }
 }
