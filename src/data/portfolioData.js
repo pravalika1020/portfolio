@@ -244,6 +244,16 @@ export const projectsList = [
 
 export const certificatesList = [
   {
+    id: 'nptel-english-competitive-exams',
+    name: 'NPTEL Elite Certification — English Language for Competitive Exams',
+    organization: 'NPTEL / Indian Institute of Technology Madras (SWAYAM)',
+    date: 'Jul–Oct 2025 (12-Week Course • 75% Score)',
+    credentialId: 'NPTEL25HS137S1059201033',
+    category: 'Certification',
+    image: './certificates/12-nptel-english-competitive-exams.jpg',
+    verifyUrl: '',
+  },
+  {
     id: 'wsa-mern-internship',
     name: 'MERN Stack Online Internship (Food Genie)',
     organization: 'WebStack Academy (WSA) / Emertxe',

@@ -353,7 +353,9 @@ export default function CertificatesSection() {
                 </div>
 
                 <div className="grid gap-6 md:grid-cols-2">
-                  {internships.map((cert, i) => renderCard(cert, i, true, i))}
+                  {internships.map((cert, i) =>
+                    renderCard(cert, visibleList.indexOf(cert), true, i)
+                  )}
                 </div>
               </div>
             )}
@@ -371,11 +373,10 @@ export default function CertificatesSection() {
                   </div>
                 </div>
 
-                <div className="grid gap-6 md:grid-cols-3">
-                  {certifications.map((cert, i) => {
-                    const idxInVisible = activeTab === 'all' ? internships.length + i : i;
-                    return renderCard(cert, idxInVisible, false, i);
-                  })}
+                <div className="grid gap-6 md:grid-cols-2">
+                  {certifications.map((cert, i) =>
+                    renderCard(cert, visibleList.indexOf(cert), false, i)
+                  )}
                 </div>
               </div>
             )}
