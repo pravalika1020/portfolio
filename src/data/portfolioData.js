@@ -321,5 +321,6 @@ export const contactInfo = {
     value: '7386579440',
     placeholder: '+91 XXXXX XXXXX (Optional)',
   },
-  formEndpoint: '',
+  formEndpoint: '/api/contact',
+  fallbackFormEndpoint: 'https://formsubmit.co/ajax/pravalika8388@gmail.com',
 };

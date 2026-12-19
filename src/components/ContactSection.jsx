@@ -6,7 +6,6 @@ import {
   Github,
   Phone,
   Send,
-  Info,
   CheckCircle2,
   AlertTriangle,
   Copy,
@@ -22,6 +21,7 @@ export default function ContactSection() {
     email: '',
     subject: '',
     message: '',
+    _honey: '',
   });
   const [status, setStatus] = useState({ type: 'idle', text: '' });
   const [submitting, setSubmitting] = useState(false);
@@ -58,6 +58,47 @@ export default function ContactSection() {
     return `mailto:${contactInfo.email.value}?subject=${subject}&body=${body}`;
   }
 
+  async function submitDirectFallback() {
+    const endpoint = contactInfo.fallbackFormEndpoint;
+    if (!endpoint) throw new Error('No fallback endpoint configured');
+
+    const res = await fetch(endpoint, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Accept: 'application/json',
+      },
+      body: JSON.stringify({
+        name: formState.name,
+        email: formState.email,
+        _subject: `Portfolio Inquiry: ${formState.subject}`,
+        _replyto: formState.email,
+        _template: 'table',
+        _captcha: 'false',
+        message: formState.message,
+      }),
+    });
+
+    const data = await res.json().catch(() => ({}));
+    const msg = String(data?.message || '');
+    const succeeded = data?.success === true || data?.success === 'true';
+
+    if (!succeeded && /activat/i.test(msg)) {
+      return {
+        needsActivation: true,
+        message:
+          'A one-time FormSubmit activation link was sent to pravalika8388@gmail.com. Check your inbox and click "Activate Form" once to deliver this and future messages.',
+      };
+    }
+    if (!res.ok || !succeeded) {
+      throw new Error(msg || 'Submission failed');
+    }
+    return {
+      needsActivation: false,
+      message: `Your message has been sent straight to ${contactInfo.email.value}. Thank you for reaching out!`,
+    };
+  }
+
   async function handleSubmit(e) {
     e.preventDefault();
 
@@ -73,6 +114,7 @@ export default function ContactSection() {
     setStatus({ type: 'idle', text: '' });
 
     try {
+      let result;
       const response = await fetch(contactInfo.formEndpoint, {
         method: 'POST',
         headers: {
@@ -82,19 +124,39 @@ export default function ContactSection() {
         body: JSON.stringify(formState),
       });
 
-      if (!response.ok) {
-        throw new Error('Submission failed');
+      const contentType = response.headers.get('content-type') || '';
+      if (contentType.includes('application/json')) {
+        const data = await response.json();
+        if (response.ok && data?.ok) {
+          result = data;
+        } else if (data?.fallbackToClient) {
+          result = await submitDirectFallback();
+        } else {
+          throw new Error(data?.error || 'Submission failed');
+        }
+      } else if (response.status === 404 || response.status === 405) {
+        result = await submitDirectFallback();
+      } else {
+        throw new Error('Unexpected server response');
       }
 
       setStatus({
-        type: 'success',
-        text: 'Your message has been sent successfully. Thank you for reaching out!',
+        type: result.needsActivation ? 'info' : 'success',
+        text:
+          result.message ||
+          `Your message has been sent straight to ${contactInfo.email.value}. Thank you for reaching out!`,
       });
-      setFormState({ name: '', email: '', subject: '', message: '' });
-    } catch {
+
+      if (!result.needsActivation) {
+        setFormState({ name: '', email: '', subject: '', message: '', _honey: '' });
+      }
+    } catch (err) {
       setStatus({
         type: 'error',
-        text: 'Unable to send right now. Please email pravalika8388@gmail.com directly.',
+        text:
+          err?.message && !/fetch|unexpected/i.test(err.message)
+            ? err.message
+            : `Unable to send right now. Please click "Email Directly" to email ${contactInfo.email.value}.`,
       });
     } finally {
       setSubmitting(false);
@@ -267,25 +329,24 @@ export default function ContactSection() {
             <div className="min-w-0 p-6 sm:p-8 lg:col-span-7">
               <h3 className="text-lg font-bold text-slate-900 dark:text-white">Send a Message</h3>
               <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
-                Compose a message or open directly in your email client.
+                Messages are sent directly to{' '}
+                <span className="font-semibold text-navy-800 dark:text-electric-400">
+                  {contactInfo.email.value}
+                </span>
+                , or use Email Directly anytime.
               </p>
 
-              {!isFormConnected && (
-                <div className="mt-4 flex items-start gap-2.5 rounded-xl border border-navy-800/20 bg-blue-50/80 p-3.5 text-xs leading-relaxed text-slate-700 dark:border-electric-400/25 dark:bg-electric-500/10 dark:text-slate-200">
-                  <Info className="mt-0.5 h-4 w-4 shrink-0 text-navy-800 dark:text-electric-400" />
-                  <span>
-                    Form backend endpoint is not connected yet. Use{' '}
-                    <strong className="text-slate-900 dark:text-white">Email Directly</strong>{' '}
-                    below to send your draft straight to{' '}
-                    <span className="font-semibold text-navy-800 dark:text-electric-400">
-                      {contactInfo.email.value}
-                    </span>
-                    .
-                  </span>
-                </div>
-              )}
-
               <form onSubmit={handleSubmit} className="mt-5 space-y-4">
+                <input
+                  type="text"
+                  name="_honey"
+                  value={formState._honey}
+                  onChange={handleChange}
+                  tabIndex={-1}
+                  autoComplete="off"
+                  className="hidden"
+                  aria-hidden="true"
+                />
                 <div className="grid gap-4 sm:grid-cols-2">
                   <div>
                     <label
