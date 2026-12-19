@@ -2,7 +2,7 @@
 
 A modern, responsive personal portfolio website built with **React**, **Vite**, **Tailwind CSS**, **Three.js**, and **Framer Motion** for **Boda Pravalika** (*Aspiring Web Developer | Computer Science Fresher*).
 
-**Live Portfolio (Vercel):** [https://portfolio-iota-drab-c692i5pc1x.vercel.app/](https://portfolio-iota-drab-c692i5pc1x.vercel.app/)
+**Live Portfolio (Vercel):** [https://portfolio-rho-seven-zd5kugubf4.vercel.app/](https://portfolio-rho-seven-zd5kugubf4.vercel.app/)
 
 ## Features
 
